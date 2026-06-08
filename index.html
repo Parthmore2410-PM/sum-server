@@ -1,0 +1,28 @@
+<html>
+<head>
+    <script>
+        let timeout;
+        function debounce(){
+            clearTimeout(timeout);
+            timeout=setTimeout(function() {
+                populateDiv();
+            }, 1000);
+        }
+function populateDiv() {
+    const a=document.getElementById("firstnumber").value;
+    const b=document.getElementById("secondnumber").value;
+    fetch(`http://localhost:5000/sum?a=${a}&b=${b}`)
+    .then(function(response) {
+        response.text().then(function(ans) {
+            document.getElementById("result").innerHTML = ans;
+        });
+    })
+}
+    </script>
+</head>
+<body>
+    <input oninput="debounce()" id="firstnumber" type="text" placeholder="first No"><br></br>
+    <input oninput="debounce()" id="secondnumber" type="text" placeholder="second No"><br></br>
+    <div id="result"></div>
+</body>
+</html>
